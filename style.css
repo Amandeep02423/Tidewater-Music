@@ -1,0 +1,55 @@
+:root{--bg:#E8EEEC;--ink:#0E3B34;--gold:#FF6B2C;--teal:#1B7F86;--card:#fff;--r:14px}
+*{box-sizing:border-box;margin:0}
+body{font:1rem/1.6 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,7vw,5.5rem)}h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:1rem}
+a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+section{padding:4rem 0}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+.logo{font:800 1.3rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--gold)}
+nav{display:flex;gap:1.4rem;align-items:center}
+nav a{text-decoration:none;padding:.2rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--gold)}
+.badge{background:var(--gold);color:var(--ink);border-radius:99px;padding:0 .5rem;font-weight:700;margin-left:.3rem}
+#menuBtn{display:none;background:none;border:1px solid #fff;color:#fff;padding:.3rem .7rem;border-radius:8px}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:0;padding:.8rem 1.5rem;border-radius:99px;font:700 1rem Figtree;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.alt{background:var(--ink);color:#fff}
+.hero{background:var(--ink);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}
+.hero p{max-width:34ch;margin:1.2rem 0 1.8rem;font-size:1.15rem;color:#c5d8d3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 10px #0001;display:flex;flex-direction:column}
+.card .art{height:140px;display:grid;place-items:center;font:800 3rem "Bricolage Grotesque";color:#fff9}
+.card .body{padding:1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card .price{font-weight:700;color:var(--teal)}.card .btn{margin-top:auto;padding:.5rem 1rem}
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+input,select,textarea{font:inherit;padding:.65rem .8rem;border:2px solid #c9ced8;border-radius:10px;background:#fff;width:100%}
+.tools input{flex:2;min-width:200px}.tools select{flex:1;min-width:140px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+form{display:grid;gap:1rem;background:var(--card);padding:1.6rem;border-radius:var(--r)}
+label{font-weight:700;display:grid;gap:.3rem}
+.err{color:#b3261e;font-weight:400;font-size:.9rem;min-height:1.1em}
+.ok{background:var(--teal);color:#fff;padding:1rem;border-radius:10px;display:none}
+#piano{display:flex;gap:4px;margin:1rem 0}
+#piano button{flex:1;height:170px;background:#fff;border:2px solid var(--ink);border-radius:0 0 10px 10px;cursor:pointer;font-weight:700;align-self:flex-end;padding-bottom:.5rem;display:flex;align-items:flex-end;justify-content:center}
+#piano button.down,#piano button:active{background:var(--gold)}
+.cartrow{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:#fff;padding:1rem;border-radius:var(--r);margin-bottom:.8rem}
+.cartrow button{background:none;border:1px solid var(--ink);border-radius:8px;width:2rem;height:2rem;cursor:pointer}
+.total{font:800 1.6rem "Bricolage Grotesque";text-align:right;margin:1rem 0}
+footer{background:var(--ink);color:#c5d8d3;padding:2rem 0;font-size:.9rem}
+@media(max-width:760px){
+ .hero .wrap,.split{grid-template-columns:1fr}.vinyl{max-width:260px}
+ #menuBtn{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);flex-direction:column;padding:1rem}
+ nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){.vinyl{animation:none}.btn{transition:none}}
+
+.hero .btn.alt{background:#fff;color:var(--ink)}
+.wave{display:flex;align-items:center;gap:4px;height:230px;margin-bottom:1.2rem}
+.wave i{flex:1;height:100%;background:var(--gold);border-radius:99px;transform:scaleY(.12);animation:tide var(--d) ease-in-out infinite alternate}
+.wave.paused i{animation-play-state:paused}
+@keyframes tide{to{transform:scaleY(var(--m))}}
+.card .art svg{width:84px;height:84px}
+@media(prefers-reduced-motion:reduce){.wave i{animation:none;transform:scaleY(.5)}}
